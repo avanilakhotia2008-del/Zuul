@@ -132,5 +132,13 @@ void createRooms(vector<Room*>& rooms, Room*& currentRoom) {
 
     // sets the starting room
     currentRoom = entrance;
+
+    // adds items to rooms
+    rolex->addItem({"watch"});
+    food->addItem({"pizza"});
+    dior->addItem({"lip oil"});
+    chanel->addItem({"perfume"});
+    prada->addItem({"bag"});
+
 }
 
