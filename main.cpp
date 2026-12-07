@@ -18,7 +18,7 @@ void grabItem(Room* currentRoom, vector<Item>& inventory); //grab
 void dropItem(Room* currentRoom, vector<Item>& inventory); //drop
 void showInventory(vector<Item>& inventory); //inventory
 void playGame(Room* currentRoom, vector<Item>& inventory); //main game loop
-  
+bool hasItem(vector<Item>& inventory, string itemName); // winning condition 
   
 int main() {
   vector<Room*> rooms; //rooms 
@@ -221,9 +221,20 @@ void playGame(Room* currentRoom, vector<Item>& inventory) {
             Room* nextRoom = currentRoom->getExit(direction);
 
             if (nextRoom != nullptr) {
-                currentRoom = nextRoom;
-                cout << currentRoom->getLongDescription() << endl;
-            }
+	      if (nextRoom->getShortDescription().find("theatre") != string::npos &&
+		  !hasItem(inventory, "pizza")) {
+		cout << "You need to bring the pizza to enter the Theatre!" << endl;
+	      }
+	      else {
+		currentRoom = nextRoom;
+		cout << currentRoom->getLongDescription() << endl;
+
+		if (currentRoom->getShortDescription().find("theatre") != string::npos) {
+		  cout << "\nCongratulations! You brought the pizza to the Theatre. You win!" << endl;
+		  break;
+		}
+	      }
+	    }
             else {
                 cout << "You can't go that way." << endl;
             }
@@ -244,4 +255,14 @@ void playGame(Room* currentRoom, vector<Item>& inventory) {
             cout << "I don't understand that command." << endl;
         }
     }
+}
+
+bool hasItem(vector<Item>& inventory, string itemName) {
+    for (int i = 0; i < inventory.size(); i++) {
+        if (inventory[i].name == itemName) {
+            return true;
+        }
+    }
+
+    return false;
 }
