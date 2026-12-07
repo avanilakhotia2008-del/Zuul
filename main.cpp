@@ -1,7 +1,8 @@
 /* Avani Lakhotia
    12/06/2026
    zuul is a text-based adventure game, the player explores 15 rooms, collects items and tries to get to the top floor to the theatre with pizza (ik i should have done popcorn but idk pizza it is)
-
+game map: https://codehs.com/uploads/9f0d533b3d1b6988c81122805a74c8ed
+game solution:https://codehs.com/uploads/8d9329e96fc5d7a04214f2166c3418c6
 */
 
 #include <iostream>
