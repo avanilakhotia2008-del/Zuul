@@ -13,11 +13,15 @@
 using namespace std;
 
 // function prototypes
-void createRooms(vector<Room*>& rooms, Room*& currentRoom);
+void createRooms(vector<Room*>& rooms, Room*& currentRoom); //creating rooms and connecting exits
+void grabItem(Room* currentRoom, vector<Item>& inventory);
+void dropItem(Room* currentRoom, vector<Item>& inventory);
+void showInventory(vector<Item>& inventory);
 
 int main (){
   
-    vector<Room*> rooms;
+  vector<Room*> rooms; //adds rooms
+    vector<Item*> inventory; //adds inventory
     Room* currentRoom = nullptr;
 
     createRooms(rooms, currentRoom);
@@ -141,4 +145,55 @@ void createRooms(vector<Room*>& rooms, Room*& currentRoom) {
     prada->addItem({"bag"});
 
 }
+void grabItem(Room* currentRoom, vector<Item>& inventory) {
+    string itemName;
 
+    cout << "What item do you want to grab? ";
+    getline(cin, itemName);
+
+    if (currentRoom->hasItem(itemName)) {
+        inventory.push_back({itemName});
+        currentRoom->removeItem(itemName);
+        cout << "You picked up the " << itemName << "." << endl;
+    }
+    else {
+        cout << "That item is not in this room." << endl;
+    }
+}
+
+void dropItem(Room* currentRoom, vector<Item>& inventory) {
+    string itemName;
+
+    cout << "What item do you want to drop? ";
+    getline(cin, itemName);
+
+    for (int i = 0; i < inventory.size(); i++) {
+        if (inventory[i].name == itemName) {
+            currentRoom->addItem(inventory[i]);
+            inventory.erase(inventory.begin() + i);
+            cout << "You dropped the " << itemName << "." << endl;
+            return;
+        }
+    }
+    cout << "You don't have that item." << endl;
+}
+
+void showInventory(vector<Item>& inventory) {
+    if (inventory.size() == 0) {
+        cout << "Your inventory is empty." << endl;
+    }
+    else {
+        cout << "You are carrying: ";
+
+        for (int i = 0; i < inventory.size(); i++) {
+            cout << inventory[i].name;
+
+            if (i < inventory.size() - 1) {
+                cout << ", ";
+            }
+        }
+
+        cout << endl;
+    }
+}
+    
