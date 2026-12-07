@@ -1,6 +1,6 @@
 /* Avani Lakhotia
-   DATE
-   DESCRIPTION
+   12/06/2026
+   zuul is a text-based adventure game, the player explores 15 rooms, collects items and tries to get to the top floor to the theatre with pizza (ik i should have done popcorn but idk pizza it is)
 
 */
 
@@ -25,12 +25,12 @@ int main() {
   vector<Item> inventory; // inventory
     Room* currentRoom = nullptr;
 
-    createRooms(rooms, currentRoom);
+    createRooms(rooms, currentRoom); //creates the rooms and connects them
 
     cout << "Welcome to Luxury Mall!" << endl;
     cout << currentRoom->getLongDescription() << endl;
 
-    playGame(currentRoom, inventory);
+    playGame(currentRoom, inventory); //starts the game
 
     return 0;
 }
@@ -148,15 +148,17 @@ void createRooms(vector<Room*>& rooms, Room*& currentRoom) {
     prada->addItem({"bag"});
 
 }
-void grabItem(Room* currentRoom, vector<Item>& inventory) {
+
+// lets the player pick up items
+void grabItem(Room* currentRoom, vector<Item>& inventor) {
     string itemName;
 
     cout << "What item do you want to grab? ";
     getline(cin, itemName);
 
-    if (currentRoom->hasItem(itemName)) {
+    if (currentRoom->hasItem(itemName)) { // checks if that item is available 
         inventory.push_back({itemName});
-        currentRoom->removeItem(itemName);
+        currentRoom->removeItem(itemName); //removes item from the room
         cout << "You picked up the " << itemName << "." << endl;
     }
     else {
@@ -164,6 +166,7 @@ void grabItem(Room* currentRoom, vector<Item>& inventory) {
     }
 }
 
+// lets the player drop an item 
 void dropItem(Room* currentRoom, vector<Item>& inventory) {
     string itemName;
 
@@ -171,8 +174,8 @@ void dropItem(Room* currentRoom, vector<Item>& inventory) {
     getline(cin, itemName);
 
     for (int i = 0; i < inventory.size(); i++) {
-        if (inventory[i].name == itemName) {
-            currentRoom->addItem(inventory[i]);
+      if (inventory[i].name == itemName) { // searches through inventory 
+	currentRoom->addItem(inventory[i]); 
             inventory.erase(inventory.begin() + i);
             cout << "You dropped the " << itemName << "." << endl;
             return;
@@ -181,6 +184,8 @@ void dropItem(Room* currentRoom, vector<Item>& inventory) {
     cout << "You don't have that item." << endl;
 }
 
+
+// checks inventory 
 void showInventory(vector<Item>& inventory) {
     if (inventory.size() == 0) {
         cout << "Your inventory is empty." << endl;
@@ -189,7 +194,7 @@ void showInventory(vector<Item>& inventory) {
         cout << "You are carrying: ";
 
         for (int i = 0; i < inventory.size(); i++) {
-            cout << inventory[i].name;
+	  cout << inventory[i].name; // displays each item in the inventory 
 
             if (i < inventory.size() - 1) {
                 cout << ", ";
@@ -199,7 +204,7 @@ void showInventory(vector<Item>& inventory) {
         cout << endl;
     }
 }
-    
+// main loop 
 void playGame(Room* currentRoom, vector<Item>& inventory) {
     string command;
     string direction;
@@ -220,7 +225,7 @@ void playGame(Room* currentRoom, vector<Item>& inventory) {
 
             Room* nextRoom = currentRoom->getExit(direction);
 
-            if (nextRoom != nullptr) {
+            if (nextRoom != nullptr) { // checks if player has pizza before entering 
 	      if (nextRoom->getShortDescription().find("theatre") != string::npos &&
 		  !hasItem(inventory, "pizza")) {
 		cout << "You need to bring the pizza to enter the Theatre!" << endl;
@@ -257,10 +262,11 @@ void playGame(Room* currentRoom, vector<Item>& inventory) {
     }
 }
 
+// checks if the player has the item, winning condition
 bool hasItem(vector<Item>& inventory, string itemName) {
     for (int i = 0; i < inventory.size(); i++) {
-        if (inventory[i].name == itemName) {
-            return true;
+      if (inventory[i].name == itemName) { // searches inventory 
+	return true; // returns true if item is found 
         }
     }
 
