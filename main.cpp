@@ -8,26 +8,29 @@
 #include <string>
 #include <vector>
 #include "room.h"
-
+#include <sstream>
 
 using namespace std;
 
 // function prototypes
 void createRooms(vector<Room*>& rooms, Room*& currentRoom); //creating rooms and connecting exits
-void grabItem(Room* currentRoom, vector<Item>& inventory);
-void dropItem(Room* currentRoom, vector<Item>& inventory);
-void showInventory(vector<Item>& inventory);
-
-int main (){
+void grabItem(Room* currentRoom, vector<Item>& inventory); //grab 
+void dropItem(Room* currentRoom, vector<Item>& inventory); //drop
+void showInventory(vector<Item>& inventory); //inventory
+void playGame(Room* currentRoom, vector<Item>& inventory); //main game loop
   
-  vector<Room*> rooms; //adds rooms
-    vector<Item*> inventory; //adds inventory
+  
+int main() {
+  vector<Room*> rooms; //rooms 
+  vector<Item> inventory; // inventory
     Room* currentRoom = nullptr;
 
     createRooms(rooms, currentRoom);
 
     cout << "Welcome to Luxury Mall!" << endl;
     cout << currentRoom->getLongDescription() << endl;
+
+    playGame(currentRoom, inventory);
 
     return 0;
 }
@@ -197,3 +200,48 @@ void showInventory(vector<Item>& inventory) {
     }
 }
     
+void playGame(Room* currentRoom, vector<Item>& inventory) {
+    string command;
+    string direction;
+
+    while (true) {
+        cout << "\nWhat would you like to do? ";
+        getline(cin, command);
+
+        stringstream input(command);
+        input >> command;
+
+        if (command == "quit") {
+            cout << "Thanks for visiting Luxury Mall!" << endl;
+            break;
+        }
+        else if (command == "go") {
+            input >> direction;
+
+            Room* nextRoom = currentRoom->getExit(direction);
+
+            if (nextRoom != nullptr) {
+                currentRoom = nextRoom;
+                cout << currentRoom->getLongDescription() << endl;
+            }
+            else {
+                cout << "You can't go that way." << endl;
+            }
+        }
+	else if (command == "grab") {
+            grabItem(currentRoom, inventory);
+        }
+        else if (command == "drop") {
+            dropItem(currentRoom, inventory);
+        }
+        else if (command == "inventory") {
+            showInventory(inventory);
+        }
+        else if (command == "help") {
+            cout << "Commands: go, grab, drop, inventory, help, quit" << endl;
+        }
+        else {
+            cout << "I don't understand that command." << endl;
+        }
+    }
+}
