@@ -7,19 +7,25 @@
 #include <iostream>
 #include <string>
 #include <vector>
-#include "Room.h"
+#include "room.h"
+
+
+using namespace std;
 
 // function prototypes
 void createRooms(vector<Room*>& rooms, Room*& currentRoom);
 
-using namespace std;
-
 int main (){
+  
+    vector<Room*> rooms;
+    Room* currentRoom = nullptr;
 
+    createRooms(rooms, currentRoom);
 
+    cout << "Welcome to Luxury Mall!" << endl;
+    cout << currentRoom->getLongDescription() << endl;
 
-  return 0;
-
+    return 0;
 }
 
 
@@ -49,6 +55,7 @@ void createRooms(vector<Room*>& rooms, Room*& currentRoom) {
 
     Room* rolex = new Room("inside Rolex, luxury watches in those glass cases all around the store");
 
+    
     Room* cartier = new Room("inside Cartier, sparkling with diamonds and gold jewelry");
 
     Room* tiffany = new Room("inside Tiffany & Co., glowing with the blue decor and shining gemstones");
