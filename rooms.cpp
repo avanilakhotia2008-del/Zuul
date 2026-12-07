@@ -1,5 +1,5 @@
 
-#include "Room.h"
+#include "room.h"
 
 // constructor
 Room::Room(string description) {
